@@ -127,10 +127,20 @@ describe('unicorn', () => {
     });
 
     describe('unicorn/prefer-uint8array-base64', () => {
-        it('remains enabled when Unicorn removes it from the recommended preset', async () => {
+        it('remains enabled with the recommended preset', async () => {
             const config = await calculateConfig('file.ts');
 
-            expect(config?.rules?.['unicorn/prefer-uint8array-base64']).toEqual([2]);
+            const rule = config?.rules?.['unicorn/prefer-uint8array-base64'];
+
+            expect(Array.isArray(rule) ? rule[0] : rule).toBe(2);
+        });
+
+        it('checks Buffer base64 decoding', async () => {
+            const results = await lint("const bytes = Buffer.from('SGVsbG8=', 'base64');", 'file.ts');
+
+            results.forEach((result) => {
+                expect(result.messages.filter((m) => m.ruleId === 'unicorn/prefer-uint8array-base64')).toHaveLength(1);
+            });
         });
     });
 });
