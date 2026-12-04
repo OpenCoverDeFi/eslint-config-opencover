@@ -72,7 +72,7 @@
     "eslint": "10.15.0",
     "husky": "9.1.7",
     "jiti": "2.7.0",
-    "knip": "6.46.1",
+    "knip": "6.47.0",
     "lint-staged": "17.6.1",
     "prettier": "3.10.1",
     "tsc-alias": "1.9.10",
