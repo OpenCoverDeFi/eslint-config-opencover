@@ -54,27 +54,13 @@ describe('typescript', () => {
         });
     });
 
-    describe('no-restricted-types', () => {
-        it('bans Map type', async () => {
-            const results = await lint('const x: Map<string, number> = new Map();', 'file.ts');
+    describe('Map', () => {
+        // A Map keeps insertion order, its size and number keys, which an object does not.
+        it('allows Map type', async () => {
+            const results = await lint('export const x: Map<number, string> = new Map();', 'file.ts');
 
             results.forEach((result) => {
-                expect(
-                    result.messages.filter((m) => m.ruleId === '@typescript-eslint/no-restricted-types')
-                ).toHaveLength(1);
-                expect(
-                    result.messages.find((m) => m.ruleId === '@typescript-eslint/no-restricted-types')?.message
-                ).toContain('Map is not allowed');
-            });
-        });
-
-        it('allows Record type', async () => {
-            const results = await lint('const _x: Record<string, number> = {};', 'file.ts');
-
-            results.forEach((result) => {
-                expect(
-                    result.messages.filter((m) => m.ruleId === '@typescript-eslint/no-restricted-types')
-                ).toHaveLength(0);
+                expect(result.messages).toEqual([]);
             });
         });
     });

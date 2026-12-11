@@ -143,14 +143,6 @@ const config: Linter.Config[] = [
             ],
             'no-use-before-define': 'off',
             '@typescript-eslint/no-use-before-define': 'error',
-            '@typescript-eslint/no-restricted-types': [
-                'error',
-                {
-                    types: {
-                        Map: { message: 'Map is not allowed. Use Object instead.' },
-                    },
-                },
-            ],
             '@typescript-eslint/prefer-nullish-coalescing': [
                 'error',
                 {
