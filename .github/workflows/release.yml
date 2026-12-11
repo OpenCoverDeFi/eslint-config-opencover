@@ -10,10 +10,12 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   id-token: write
   contents: write
-  pull-requests: write
 
 jobs:
   release:
+    environment:
+      name: changesets-release
+      deployment: false
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout repo
@@ -33,13 +35,23 @@ jobs:
       - name: 📥 Install deps
         run: pnpm install --frozen-lockfile
 
+      - name: Create release app token
+        if: ${{ hashFiles('.changeset/*.md', '!.changeset/README.md') != '' }}
+        id: release-app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: 🚀 Create Release Pull Request or Publish
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
+          github-token: ${{ steps.release-app.outputs.token || github.token }}
           version-script: pnpm changeset:version
           publish-script: pnpm changeset:release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Prevent typescript-eslint from inferring a singleRun on CI to create an isolated TS program with default TS config breaking some tests,
           # see https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-estree/src/parseSettings/inferSingleRun.ts#L36
           TSESTREE_SINGLE_RUN: false
