@@ -1,5 +1,11 @@
 # eslint-config-opencover
 
+## 4.2.0
+
+### Minor Changes
+
+- [#264](https://github.com/OpenCoverDeFi/eslint-config-opencover/pull/264) [`65bc413`](https://github.com/OpenCoverDeFi/eslint-config-opencover/commit/65bc413a74afa9f82dba4ac08b3f3df44d9e6b49) Thanks [@yuryoparin](https://github.com/yuryoparin)! - Allow the `Map` type by removing `@typescript-eslint/no-restricted-types`. A Map keeps insertion order for every key, while an object moves integer-like keys to the front in ascending order; a Map also has a size and takes keys of any type. Remove any disable comments for that rule: ESLint now reports them as unused.
+
 ## 4.1.0
 
 ### Minor Changes
