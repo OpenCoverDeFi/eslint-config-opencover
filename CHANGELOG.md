@@ -1,5 +1,11 @@
 # eslint-config-opencover
 
+## 4.2.1
+
+### Patch Changes
+
+- [#268](https://github.com/OpenCoverDeFi/eslint-config-opencover/pull/268) [`b0f94f0`](https://github.com/OpenCoverDeFi/eslint-config-opencover/commit/b0f94f019f2f6192f4b100753254f6386b3fd904) Thanks [@yuryoparin](https://github.com/yuryoparin)! - Require `eslint-config-prettier` 10.1.9 or later. 10.1.8 does not turn off `@stylistic/list-style`, a rule of `@stylistic/eslint-plugin` 6 that conflicts with Prettier.
+
 ## 4.2.0
 
 ### Minor Changes
