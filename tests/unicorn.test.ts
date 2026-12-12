@@ -2,6 +2,21 @@ import { describe, it, expect } from 'vitest';
 import { calculateConfig, lint } from './lint.js';
 
 describe('unicorn', () => {
+    describe('Node.js services', () => {
+        it.each([
+            ['unicorn/no-process-exit', 'process.exit(1);'],
+            ['unicorn/no-top-level-assignment-in-function', 'let count = 0; const add = () => { count += 1; }; add();'],
+            [
+                'unicorn/prefer-event-target',
+                "import { EventEmitter } from 'node:events'; class Channel extends EventEmitter {}",
+            ],
+        ])('allows what %s reports', async (ruleId, code) => {
+            const results = await lint(code, 'file.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(ruleId);
+        });
+    });
+
     describe('unicorn/name-replacements', () => {
         it('allows conventional abbreviations', async () => {
             const config = await calculateConfig('file.ts');

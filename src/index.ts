@@ -94,6 +94,11 @@ const config: Linter.Config[] = [
             'unicorn/no-for-each': 'off',
             'unicorn/no-array-reduce': 'off',
             'unicorn/no-null': 'off',
+            // Our services are Node.js processes: they own their exit code, keep state for the whole process in module
+            // variables, and use Node's event emitters.
+            'unicorn/no-process-exit': 'off',
+            'unicorn/no-top-level-assignment-in-function': 'off',
+            'unicorn/prefer-event-target': 'off',
             'unicorn/prefer-uint8array-base64': 'error',
         },
     },
@@ -165,6 +170,14 @@ const config: Linter.Config[] = [
             'vitest/padding-around-after-all-blocks': 'error',
             'vitest/padding-around-after-each-blocks': 'error',
             'vitest/padding-around-test-blocks': 'error',
+
+            // A test may assert through a helper named after what it expects, such as expectNoSecrets.
+            'vitest/expect-expect': ['error', { assertFunctionNames: ['assert', 'expect', 'expect*'] }],
+            // A hook may assert what holds for every test of its file.
+            'vitest/no-standalone-expect': [
+                'error',
+                { additionalTestBlockFunctions: ['beforeAll', 'beforeEach', 'afterEach', 'afterAll'] },
+            ],
         },
     },
     prettier,
