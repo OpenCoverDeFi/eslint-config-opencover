@@ -13,14 +13,20 @@ describe('vitest', () => {
     });
 
     describe('assertions in helpers and hooks', () => {
-        it.each([
-            ['vitest/expect-expect', "it('asserts through a helper', () => { expectNoSecrets(output); });"],
-            ['vitest/no-standalone-expect', 'beforeEach(() => { expect(open).toBe(0); });'],
-            ['vitest/no-standalone-expect', 'afterEach(() => { expect(open).toBe(0); });'],
-        ])('allows what %s reports: %s', async (ruleId, code) => {
-            const results = await lint(code, 'foo.test.ts');
+        it('counts a helper named after what it expects', async () => {
+            const results = await lint("it('keeps secrets out', () => { expectNoSecrets(output); });", 'foo.test.ts');
 
-            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(ruleId);
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'vitest/expect-expect'
+            );
+        });
+
+        it.each(['beforeAll', 'beforeEach', 'afterEach', 'afterAll'])('allows an assertion in %s', async (hook) => {
+            const results = await lint(`${hook}(() => { expect(open).toBe(0); });`, 'foo.test.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'vitest/no-standalone-expect'
+            );
         });
 
         it('still bans an assertion outside a test or a hook', async () => {

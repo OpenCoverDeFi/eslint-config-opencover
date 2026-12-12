@@ -2,18 +2,53 @@ import { describe, it, expect } from 'vitest';
 import { calculateConfig, lint } from './lint.js';
 
 describe('unicorn', () => {
-    describe('Node.js services', () => {
-        it.each([
-            ['unicorn/no-process-exit', 'process.exit(1);'],
-            ['unicorn/no-top-level-assignment-in-function', 'let count = 0; const add = () => { count += 1; }; add();'],
-            [
-                'unicorn/prefer-event-target',
-                "import { EventEmitter } from 'node:events'; class Channel extends EventEmitter {}",
-            ],
-        ])('allows what %s reports', async (ruleId, code) => {
+    describe('unicorn/no-process-exit', () => {
+        it.each(['src/index.ts', 'src/shutdown.ts', 'scripts/run.ts', 'packages/composer/scripts/run.mjs'])(
+            'allows process.exit() in %s',
+            async (file) => {
+                const config = await calculateConfig(file);
+
+                expect(config?.rules?.['unicorn/no-process-exit']).toEqual([0]);
+            }
+        );
+
+        it('bans process.exit() elsewhere', async () => {
+            const results = await lint('process.exit(1);', 'file.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).toContain(
+                'unicorn/no-process-exit'
+            );
+        });
+    });
+
+    describe('unicorn/no-top-level-assignment-in-function', () => {
+        it('allows a function to set a module variable', async () => {
+            const code = 'let count = 0; const add = () => { count += 1; }; add();';
             const results = await lint(code, 'file.ts');
 
-            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(ruleId);
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'unicorn/no-top-level-assignment-in-function'
+            );
+        });
+    });
+
+    describe('unicorn/prefer-event-target', () => {
+        const code = "import { EventEmitter } from 'node:events'; const channel = new EventEmitter();";
+
+        it('allows an event emitter in a test', async () => {
+            const results = await lint(code, 'file.test.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'unicorn/prefer-event-target'
+            );
+        });
+
+        it('bans an event emitter elsewhere', async () => {
+            const results = await lint(code, 'file.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).toContain(
+                'unicorn/prefer-event-target'
+            );
         });
     });
 

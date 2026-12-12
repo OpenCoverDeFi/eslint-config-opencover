@@ -76,6 +76,7 @@ Available config names:
 | `opencover`                      | Base rules (stylistic, imports, etc)                                      |
 | `opencover/gitignore`            | Ignores files from `.gitignore`                                           |
 | `opencover/nextjs-dynamic-route` | Disables filename-case for files inside Next.js dynamic route directories |
+| `opencover/process-exit`         | Allows `process.exit()` in the entry point, the shutdown and scripts      |
 | `opencover/typescript`           | TypeScript-specific rules                                                 |
 | `opencover/test`                 | Test file rules (vitest)                                                  |
 | `opencover/react`                | React-specific TSX rules                                                  |

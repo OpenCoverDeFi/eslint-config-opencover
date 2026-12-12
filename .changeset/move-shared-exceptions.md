@@ -2,4 +2,4 @@
 'eslint-config-opencover': minor
 ---
 
-Allow what most of our repos made exceptions for: `process.exit()`, module variables set from functions, Node.js event emitters, and in tests, `expect` in hooks and in helpers named `expect…`.
+Move in exceptions our repos made one by one. `process.exit()` is allowed in `src/index.ts`, `src/shutdown.ts` and `scripts`; a function may set a module variable; and tests may use Node.js event emitters, assert in hooks, and count a helper such as `expectNoSecrets()` as an assertion. An inline disable this makes unused is reported: remove it, or run `eslint --fix`.
