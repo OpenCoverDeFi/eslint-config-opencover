@@ -94,7 +94,17 @@ const config: Linter.Config[] = [
             'unicorn/no-for-each': 'off',
             'unicorn/no-array-reduce': 'off',
             'unicorn/no-null': 'off',
+            // A module variable may keep state for the whole process.
+            'unicorn/no-top-level-assignment-in-function': 'off',
             'unicorn/prefer-uint8array-base64': 'error',
+        },
+    },
+    {
+        // The entry point, the shutdown and the scripts own the process exit code.
+        name: 'opencover/process-exit',
+        files: ['**/src/index.ts', '**/src/shutdown.ts', '**/scripts/**'],
+        rules: {
+            'unicorn/no-process-exit': 'off',
         },
     },
     {
@@ -165,6 +175,16 @@ const config: Linter.Config[] = [
             'vitest/padding-around-after-all-blocks': 'error',
             'vitest/padding-around-after-each-blocks': 'error',
             'vitest/padding-around-test-blocks': 'error',
+
+            // A test may assert through a helper named after what it expects, such as expectNoSecrets.
+            'vitest/expect-expect': ['error', { assertFunctionNames: ['assert', 'expect*'] }],
+            // A hook may assert what holds for every test of its file.
+            'vitest/no-standalone-expect': [
+                'error',
+                { additionalTestBlockFunctions: ['beforeAll', 'beforeEach', 'afterEach', 'afterAll'] },
+            ],
+            // Mocks stand in for objects that are Node.js event emitters, such as amqplib's channels.
+            'unicorn/prefer-event-target': 'off',
         },
     },
     prettier,

@@ -12,6 +12,32 @@ describe('vitest', () => {
         });
     });
 
+    describe('assertions in helpers and hooks', () => {
+        it('counts a helper named after what it expects', async () => {
+            const results = await lint("it('keeps secrets out', () => { expectNoSecrets(output); });", 'foo.test.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'vitest/expect-expect'
+            );
+        });
+
+        it.each(['beforeAll', 'beforeEach', 'afterEach', 'afterAll'])('allows an assertion in %s', async (hook) => {
+            const results = await lint(`${hook}(() => { expect(open).toBe(0); });`, 'foo.test.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'vitest/no-standalone-expect'
+            );
+        });
+
+        it('still bans an assertion outside a test or a hook', async () => {
+            const results = await lint("describe('suite', () => { expect(open).toBe(0); });", 'foo.test.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).toContain(
+                'vitest/no-standalone-expect'
+            );
+        });
+    });
+
     describe('vitest/no-identical-title', () => {
         it('bans duplicate test titles', async () => {
             const results = await lint("it('duplicate', () => {}); it('duplicate', () => {});", 'foo.test.ts');
