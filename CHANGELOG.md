@@ -1,5 +1,11 @@
 # eslint-config-opencover
 
+## 4.3.0
+
+### Minor Changes
+
+- [#270](https://github.com/OpenCoverDeFi/eslint-config-opencover/pull/270) [`c3f5998`](https://github.com/OpenCoverDeFi/eslint-config-opencover/commit/c3f5998fdfa6c9233d0ec2962706f1baa6a889d4) Thanks [@yuryoparin](https://github.com/yuryoparin)! - Move in exceptions our repos made one by one. `process.exit()` is allowed in `src/index.ts`, `src/shutdown.ts` and `scripts`; a function may set a module variable; and tests may use Node.js event emitters, assert in hooks, and assert through a helper whose name starts with `expect`, such as `expectNoSecrets()`. An inline disable this makes unused is reported: remove it, or run `eslint --fix`.
+
 ## 4.2.1
 
 ### Patch Changes
