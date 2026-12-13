@@ -176,6 +176,28 @@ describe('unicorn', () => {
         });
     });
 
+    describe('unicorn/prefer-smaller-scope', () => {
+        it('allows a type alias at the top level that one function uses', async () => {
+            const code =
+                'type Limits = number[]; export function getLimit(): number { const limits: Limits = [1]; return limits[0]; }';
+            const results = await lint(code, 'file.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).not.toContain(
+                'unicorn/prefer-smaller-scope'
+            );
+        });
+
+        it('still bans a variable that only one block uses', async () => {
+            const code =
+                'export function getLimit(isLarge: boolean): number { const limit = 10; if (isLarge) { return limit; } return 1; }';
+            const results = await lint(code, 'file.ts');
+
+            expect(results.flatMap(({ messages }) => messages.map((m) => m.ruleId))).toContain(
+                'unicorn/prefer-smaller-scope'
+            );
+        });
+    });
+
     describe('unicorn/prefer-uint8array-base64', () => {
         it('remains enabled with the recommended preset', async () => {
             const config = await calculateConfig('file.ts');

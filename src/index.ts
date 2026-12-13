@@ -97,6 +97,8 @@ const config: Linter.Config[] = [
             // A module variable may keep state for the whole process.
             'unicorn/no-top-level-assignment-in-function': 'off',
             'unicorn/prefer-uint8array-base64': 'error',
+            // Type aliases stay where the file declares them, at the top level.
+            'unicorn/prefer-smaller-scope': ['error', { checkTypeAliases: false }],
         },
     },
     {
