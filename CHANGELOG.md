@@ -1,5 +1,11 @@
 # eslint-config-opencover
 
+## 4.3.1
+
+### Patch Changes
+
+- [#273](https://github.com/OpenCoverDeFi/eslint-config-opencover/pull/273) [`d38f3f8`](https://github.com/OpenCoverDeFi/eslint-config-opencover/commit/d38f3f848b37e28662985b002a8eae3e3c3b26f9) Thanks [@yuryoparin](https://github.com/yuryoparin)! - Stop `unicorn/prefer-smaller-scope` from moving type aliases. Its `checkTypeAliases` option is now off, so `eslint --fix` no longer moves a type alias from the top of a file into the function that uses it. Variables still get the rule. An inline disable of this rule on a type alias is now reported as unused: remove it.
+
 ## 4.3.0
 
 ### Minor Changes
