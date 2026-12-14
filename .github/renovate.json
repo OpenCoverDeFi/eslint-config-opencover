@@ -7,6 +7,7 @@
     "addLabels": ["dependencies", "lockfile", "automerge"]
   },
   "minimumReleaseAge": "14 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
@@ -32,12 +33,6 @@
       "matchPackageNames": ["/^@opencoverdefi\\//i"],
       "minimumReleaseAge": null,
       "addLabels": ["private-package"]
-    },
-    {
-      "description": "Disable minimum release age for npm lockfile maintenance",
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "minimumReleaseAge": null
     },
     {
       "description": "Disable major updates for Node types",
