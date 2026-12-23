@@ -167,6 +167,8 @@ const config: Linter.Config[] = [
             ],
         },
     },
+    // Keep our Vitest padding rules enabled after eslint-config-prettier 10.2 disables them.
+    prettier,
     {
         name: 'opencover/test',
         files: GLOB_TEST,
@@ -189,7 +191,6 @@ const config: Linter.Config[] = [
             'unicorn/prefer-event-target': 'off',
         },
     },
-    prettier,
     globalIgnores(GLOB_EXCLUDE),
     gitignore({ name: 'opencover/gitignore', strict: false }),
 ];
